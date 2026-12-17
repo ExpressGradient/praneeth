@@ -7,8 +7,9 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "bun --bun next dev --webpack",
-    "build": "bun --bun next build --webpack",
+    "cards": "bun scripts/cards.tsx",
+    "dev": "bun run cards && bun --bun next dev --webpack",
+    "build": "bun run cards && bun --bun next build --webpack",
     "start": "bun --bun next start",
     "lint": "bun --bun eslint ."
   },

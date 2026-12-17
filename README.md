@@ -22,3 +22,11 @@ description: "A short summary of this page."
 ```
 
 Edit `content/descriptions.json` for the Blog index, Lab index, 404 page, and site-wide fallback. The site uses the description for its HTML metadata and social previews. Missing or blank descriptions use the fallback.
+
+## Social previews
+
+Run `bun run cards` to refresh the 1200 × 630 PNGs under
+`public/og/` after changing Markdown during development. Development
+startup and production builds run this automatically. The generator reads
+blog and lab frontmatter and uses uncompressed copies of the site fonts
+for ImageResponse. See `public/fonts/geist/LICENSE.txt` for their license.

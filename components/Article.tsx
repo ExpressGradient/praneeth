@@ -6,6 +6,7 @@ export default function Article({
   post,
 }: {
   post: {
+    slug: string;
     title: string;
     date: string;
     description: string | null;
@@ -13,7 +14,7 @@ export default function Article({
   };
 }) {
   return (
-    <Layout title={post.title} description={post.description}>
+    <Layout article={post} title={post.title} description={post.description}>
       <article className="reading">
         <Link href="/#writing" className="back">
           ← Writing
