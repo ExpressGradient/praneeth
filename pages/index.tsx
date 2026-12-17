@@ -30,7 +30,7 @@ export default function Home({ about, description, posts }: HomeProps) {
             {books.map(({ title, author, status }) => (
               <li className="entry" key={title + ":" + author}>
                 <span>
-                  <cite>{title}</cite> — {author}
+                  <cite>{title}</cite> by {author}
                 </span>
                 <span className="book-status">{status}</span>
               </li>
