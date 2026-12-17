@@ -207,3 +207,8 @@ main:has(.reading) {
   display: block;
   overflow-x: auto;
 }
+
+/* Keep the lab name together at narrow widths. */
+.bio em {
+  white-space: nowrap;
+}

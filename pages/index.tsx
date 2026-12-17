@@ -18,7 +18,7 @@ export default function Home({ about, description, posts }: HomeProps) {
     <Layout description={description}>
       <h1>Diddigam Sai Praneeth</h1>
       <p className="tag">friendly systems unc.</p>
-      <div dangerouslySetInnerHTML={{ __html: about }} />
+      <div className="bio" dangerouslySetInnerHTML={{ __html: about }} />
       <section id="writing">
         <h2>Writing</h2>
         <Writing posts={posts} />
@@ -40,7 +40,10 @@ export default function Home({ about, description, posts }: HomeProps) {
       )}
       <footer>
         <h2>Say hello</h2>
-        <p>Send me your strangest deadlock or a song with a good bassline.</p>
+        <p>
+          Send me your strangest concurrency bug or tell me what you thought of
+          the last F1 race.
+        </p>
         <nav aria-label="Contact">
           <a href="mailto:hi@saipraneeth.in">hi@saipraneeth.in</a>
           <a href="https://github.com/ExpressGradient">GitHub</a>
