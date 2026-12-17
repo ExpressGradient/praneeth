@@ -19,21 +19,13 @@ export default function Layout({
   const { pathname } = useRouter();
   const origin = "https://www.saipraneeth.in";
   const path = article
-    ? pathname.replace("[slug]", encodeURIComponent(article.slug))
-    : pathname === "/lab"
-      ? "/blog"
-      : pathname;
+    ? "/writing/" + encodeURIComponent(article.slug)
+    : pathname;
   const url = origin + path;
-  const image =
-    origin +
-    "/og/" +
-    (article ? path.slice(1) : path === "/blog" ? "writing" : "home") +
-    ".png";
+  const image = origin + (article ? "/og" + path : "/og/home") + ".png";
   const alt = article
     ? title + " by Diddigam Sai Praneeth"
-    : path === "/blog"
-      ? "Writing by Sai Praneeth"
-      : "Diddigam Sai Praneeth, friendly systems unc.";
+    : "Diddigam Sai Praneeth, friendly systems unc.";
   return (
     <>
       <Head>

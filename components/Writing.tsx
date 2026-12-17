@@ -17,9 +17,9 @@ export default function Writing({
 }) {
   return (
     <ul>
-      {posts.map(({ href, title, date }) => (
-        <li className="entry" key={href}>
-          <Link href={href}>{title}</Link>
+      {posts.map(({ slug, title, date }) => (
+        <li className="entry" key={slug}>
+          <Link href={"/writing/" + encodeURIComponent(slug)}>{title}</Link>
           <PostDate date={date} />
         </li>
       ))}

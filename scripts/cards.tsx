@@ -1,10 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { getBlogPosts } from "../lib/blog";
-import { getLabPosts } from "../lib/lab";
-import descriptions from "../content/descriptions.json";
-
+import { getWriting } from "../lib/writing";
 const fonts = ["GeistSerif", "Geist", "GeistMono"].map((name) => ({
   name,
   data: readFileSync("scripts/fonts/" + name + "-Regular.ttf"),
@@ -134,18 +131,8 @@ async function card(
 }
 async function generate() {
   await card("home", author, "friendly systems unc.");
-  await card("writing", "Writing", descriptions.blog);
-  for (const [prefix, posts] of [
-    ["blog", getBlogPosts()],
-    ["lab", getLabPosts()],
-  ] as const) {
-    for (const post of posts)
-      await card(
-        prefix + "/" + post.slug,
-        post.title,
-        post.description,
-        post.date,
-      );
+  for (const post of getWriting()) {
+    await card("writing/" + post.slug, post.title, post.description, post.date);
   }
 }
 await generate();
