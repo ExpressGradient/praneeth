@@ -3,6 +3,7 @@ import path from "path";
 import Markdoc from "@markdoc/markdoc";
 import { readMarkdown } from "@/lib/markdown";
 
+import books from "@/content/bookshelf.json";
 import Writing from "@/components/Writing";
 import { getWriting } from "@/lib/writing";
 
@@ -22,6 +23,21 @@ export default function Home({ about, description, posts }: HomeProps) {
         <h2>Writing</h2>
         <Writing posts={posts} />
       </section>
+      {books.length > 0 && (
+        <section id="bookshelf">
+          <h2>Bookshelf</h2>
+          <ul>
+            {books.map(({ title, author, status }) => (
+              <li className="entry" key={title + ":" + author}>
+                <span>
+                  <cite>{title}</cite> — {author}
+                </span>
+                <span className="book-status">{status}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <footer>
         <h2>Say hello</h2>
         <p>Send me your strangest deadlock or a song with a good bassline.</p>

@@ -30,3 +30,9 @@ Run `bun run cards` to refresh the 1200 × 630 PNGs under
 startup and production builds run this automatically. The generator reads
 blog and lab frontmatter and uses uncompressed copies of the site fonts
 for ImageResponse. See `public/fonts/geist/LICENSE.txt` for their license.
+
+## Bookshelf
+
+Edit `content/bookshelf.json` to update the homepage shelf. Entries appear
+in file order. Set `status` to a short label such as `reading` or a completion
+month such as `Dec 2026`. An empty array hides the section.

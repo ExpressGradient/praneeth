@@ -64,14 +64,14 @@ p {
   margin-bottom: 28px;
 }
 main > footer h2,
-#writing h2 {
+main > section h2 {
   font:
     400 15px/1.5 Geist,
     sans-serif;
   color: #65543c;
   margin: 0 0 11px;
 }
-#writing,
+main > section,
 main > footer {
   margin-top: 36px;
 }
@@ -94,7 +94,8 @@ a:focus-visible {
   padding: 12px 0;
   border-block: 1px solid #cbbd9f;
 }
-time {
+time,
+.book-status {
   font:
     13px GeistMono,
     monospace;
@@ -115,11 +116,12 @@ main > footer nav {
   body {
     font-size: 17px;
   }
-  #writing,
+  main > section,
   main > footer {
     margin-top: 34px;
   }
-  time {
+  time,
+  .book-status {
     font-size: 12px;
   }
   h1 {
@@ -129,10 +131,11 @@ main > footer nav {
 .entry + .entry {
   border-top: none;
 }
-time {
+time,
+.book-status {
   white-space: nowrap;
 }
-.entry a,
+.entry > *,
 h1,
 .prose {
   overflow-wrap: anywhere;
