@@ -1,36 +1,24 @@
-import Layout from "../../components/Layout";
+import Layout from "@/components/Layout";
+import Writing from "@/components/Writing";
+import { getWriting } from "@/lib/writing";
 import Link from "next/link";
-import { getBlogPosts } from "../../lib/blog";
-import descriptions from "../../content/descriptions.json";
+import descriptions from "@/content/descriptions.json";
 
-export default function BlogIndex({ posts }: any) {
+export default function Archive({
+  posts,
+}: {
+  posts: ReturnType<typeof getWriting>;
+}) {
   return (
-    <Layout title="Blog" description={descriptions.blog}>
-      <h1 className="text-2xl font-bold tracking-tight mb-5">Blog</h1>
-      <ul className="space-y-6">
-        {posts.map((post: any) => (
-          <li key={post.slug}>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="post-link -mx-3 flex min-h-11 items-center rounded-md px-3 py-2"
-            >
-              <div className="flex w-full flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h2>{post.title}</h2>
-                <span className="shrink-0 text-sm">{post.date}</span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <Layout title="Writing" description={descriptions.blog}>
+      <Link className="back" href="/">
+        ← Diddigam Sai Praneeth
+      </Link>
+      <h1 className="mb-8">Writing</h1>
+      <Writing posts={posts} />
     </Layout>
   );
 }
-
-export async function getStaticProps() {
-  const posts = getBlogPosts();
-  return {
-    props: {
-      posts,
-    },
-  };
+export function getStaticProps() {
+  return { props: { posts: getWriting() } };
 }

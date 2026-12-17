@@ -8,8 +8,8 @@ const config: Config = {
   ],
   theme: {
     fontFamily: {
-      sans: ['"Code Pro Narrow 5"', "ui-monospace", "monospace"],
-      mono: ['"Code Pro Narrow 5"', "ui-monospace", "monospace"],
+      sans: ["Geist", "sans-serif"],
+      mono: ["GeistMono", "ui-monospace", "monospace"],
     },
     extend: {
       backgroundImage: {

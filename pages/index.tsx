@@ -3,27 +3,34 @@ import path from "path";
 import Markdoc from "@markdoc/markdoc";
 import { readMarkdown } from "@/lib/markdown";
 
+import Writing from "@/components/Writing";
+import { getWriting } from "@/lib/writing";
+
 interface HomeProps {
+  posts: ReturnType<typeof getWriting>;
   about: string;
   description: string | null;
 }
 
-export default function Home({ about, description }: HomeProps) {
+export default function Home({ about, description, posts }: HomeProps) {
   return (
     <Layout description={description}>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight mb-1">
-          Diddigam Sai Praneeth
-        </h1>
-        <p className="text-[#6c6f85] text-[15px]">engineer with skill issues</p>
-      </div>
-
-      <section>
-        <div
-          className="prose"
-          dangerouslySetInnerHTML={{ __html: about }}
-        />
+      <h1>Diddigam Sai Praneeth</h1>
+      <p className="tag">friendly systems unc.</p>
+      <div dangerouslySetInnerHTML={{ __html: about }} />
+      <section id="writing">
+        <h2>Writing</h2>
+        <Writing posts={posts} />
       </section>
+      <footer>
+        <h2>Say hello</h2>
+        <p>Send me your strangest deadlock or a song with a good bassline.</p>
+        <nav aria-label="Contact">
+          <a href="mailto:hi@saipraneeth.in">hi@saipraneeth.in</a>
+          <a href="https://github.com/ExpressGradient">GitHub</a>
+          <a href="https://x.com/ExpressGradient">X</a>
+        </nav>
+      </footer>
     </Layout>
   );
 }
@@ -39,6 +46,7 @@ export async function getStaticProps() {
   return {
     props: {
       about: htmlContent,
+      posts: getWriting(),
       description,
     },
   };

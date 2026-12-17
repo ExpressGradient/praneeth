@@ -1,180 +1,206 @@
 @font-face {
-  font-family: "Code Pro Narrow 5";
-  font-style: normal;
-  font-weight: 400;
+  font-family: GeistSerif;
+  src: url(/fonts/geist/GeistSerif-Regular.woff2) format("woff2");
   font-display: swap;
-  src: url("/fonts/code-pro-narrow-5/regular.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Code Pro Narrow 5";
-  font-style: italic;
-  font-weight: 400;
+  font-family: GeistMono;
+  src: url(/fonts/geist/GeistMono-Regular.woff2) format("woff2");
   font-display: swap;
-  src: url("/fonts/code-pro-narrow-5/italic.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Code Pro Narrow 5";
-  font-style: normal;
-  font-weight: 700;
+  font-family: Geist;
+  src: url(/fonts/geist/Geist-Regular.woff2) format("woff2");
   font-display: swap;
-  src: url("/fonts/code-pro-narrow-5/bold.woff2") format("woff2");
 }
-
-@font-face {
-  font-family: "Code Pro Narrow 5";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/code-pro-narrow-5/bold-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Code Pro Narrow 5";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/code-pro-narrow-5/medium.woff2") format("woff2");
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --link-muted: #5c5f77;
-  --link-accent: #8839ef;
-}
-
 html {
-  background-color: #eff1f5;
-  color: #30323d;
+  min-height: 100%;
+  background: #f3e7ce
+    radial-gradient(ellipse at 48% 38%, #fbf3df 0%, #f5ebd4 62%, #efe1c4 100%);
 }
-
+html:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.27;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='210'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h210v210H0z'/%3E%3C/svg%3E");
+}
 body {
-  background-color: #eff1f5;
-  color: #30323d;
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  color: #30291f;
+  font:
+    19px/1.58 GeistSerif,
+    Georgia,
+    serif;
 }
-
-::selection {
-  background-color: #7287fd;
-  color: #eff1f5;
+main {
+  width: min(565px, 88%);
+  margin: clamp(56px, 10vh, 145px) auto 72px;
 }
-
+h1 {
+  margin: 0 0 6px;
+  font:
+    400 clamp(32px, 6vw, 44px)/1.15 GeistSerif,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+p {
+  margin: 0 0 15px;
+  text-wrap: pretty;
+}
+.tag {
+  font:
+    15px/1.5 Geist,
+    sans-serif;
+  color: #65543c;
+  margin-bottom: 28px;
+}
+main > footer h2,
+#writing h2 {
+  font:
+    400 15px/1.5 Geist,
+    sans-serif;
+  color: #65543c;
+  margin: 0 0 11px;
+}
+#writing,
+main > footer {
+  margin-top: 36px;
+}
+a {
+  color: #306145;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: #93a591;
+}
+a:hover,
 a:focus-visible {
-  outline: 2px solid #1e66f5;
-  outline-offset: 3px;
+  color: #153b26;
+  text-decoration-color: currentColor;
 }
-
-.site-link,
-.post-link {
-  color: var(--link-muted);
+.entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-block: 1px solid #cbbd9f;
 }
-
-.site-link-current,
-.prose a {
-  color: var(--link-accent);
+time {
+  font:
+    13px GeistMono,
+    monospace;
+  color: #685e49;
 }
-
-.site-link-current,
-.site-link:is(:hover, :focus-visible),
-.post-link h2,
-.prose a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+main > footer p {
+  margin: 0 0 10px;
 }
-
-.site-link:is(:hover, :focus-visible),
-.post-link:is(:hover, :focus-visible) h2,
-.prose a:is(:hover, :focus-visible) {
-  color: #4c4f69;
+main > footer nav {
+  flex-wrap: wrap;
+  font:
+    15px Geist,
+    sans-serif;
+  display: flex;
+  gap: 20px;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-link,
-  .post-link h2,
-  .prose a {
-    transition: color 200ms ease;
+@media (max-width: 540px) {
+  body {
+    font-size: 17px;
+  }
+  #writing,
+  main > footer {
+    margin-top: 34px;
+  }
+  time {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: clamp(26px, 7.7vw, 34px);
   }
 }
-
+.entry + .entry {
+  border-top: none;
+}
+time {
+  white-space: nowrap;
+}
+.entry a,
+h1,
 .prose {
-  @apply max-w-none text-[15px] font-normal leading-[1.65];
-  color: #30323d;
+  overflow-wrap: anywhere;
 }
-
-.prose p {
-  @apply mb-5;
+:focus-visible {
+  outline: 2px solid #306145;
+  outline-offset: 4px;
 }
-
-.prose a {
-  @apply font-normal;
+main:has(.reading) {
+  width: min(625px, 88%);
+  margin-top: clamp(38px, 7vh, 92px);
 }
-
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
-  @apply font-bold;
-  color: #30323d;
+.back,
+.reading footer {
+  font:
+    15px/1.5 Geist,
+    sans-serif;
 }
-
-.prose h1 {
-  @apply text-2xl leading-tight;
+.back {
+  display: inline-block;
+  margin-bottom: 36px;
 }
-
-.prose h2 {
-  @apply text-xl leading-snug;
+.reading header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #cbbd9f;
+  margin-bottom: 30px;
 }
-
-.prose h3 {
-  @apply text-lg leading-snug;
+.reading footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #cbbd9f;
+  margin-top: 36px;
+  padding-top: 20px;
 }
-
-.prose h4 {
-  @apply text-[17px] leading-normal;
-}
-
-.prose strong {
-  @apply font-bold;
-  color: #30323d;
-}
-
-.prose code {
-  color: #8839ef;
-  background-color: #e6e9ef;
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
-  font-size: 0.875em;
-}
-
-.prose pre {
-  background-color: #e6e9ef;
-  border: 1px solid #ccd0da;
-  border-radius: 6px;
-}
-
-.prose blockquote {
-  border-left-color: #9ca0b0;
-  color: #6c6f85;
-}
-
-.prose ul {
+.prose {
+  max-width: none;
   color: inherit;
+  font-size: clamp(18px, 2vw, 20px);
+  line-height: 1.65;
+  --tw-prose-headings: currentColor;
+  --tw-prose-bold: currentColor;
+  --tw-prose-quotes: #65543c;
+  --tw-prose-quote-borders: #aa9977;
+  --tw-prose-hr: #cbbd9f;
+  --tw-prose-links: #306145;
+  --tw-prose-bullets: #65543c;
+  --tw-prose-code: #593e25;
+  --tw-prose-pre-bg: #eadeca;
+  --tw-prose-pre-code: #30291f;
 }
-
-.prose :where(ul, ol) > li::marker {
-  color: #6c6f85;
+.prose p {
+  margin: 0 0 1.05em;
 }
-
-.prose li {
-  @apply mb-1;
+.prose pre,
+.prose code {
+  font-family: GeistMono, monospace;
+  font-size: 0.82em;
 }
-
-.prose hr {
-  border-color: #ccd0da;
+.prose pre code {
+  font-size: inherit;
+}
+.prose code:before,
+.prose code:after {
+  content: none;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
 }
