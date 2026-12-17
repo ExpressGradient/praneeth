@@ -4,12 +4,31 @@ import descriptions from "../content/descriptions.json";
 
 export default function NotFound() {
   return (
-    <Layout title="404" description={descriptions.notFound}>
-      <div className="flex flex-col items-center justify-center py-20">
-        <h1 className="text-6xl font-bold mb-6">404</h1>
-        <p className="mb-8">you&apos;re in the wrong place mf</p>
+    <Layout title="404 · Page not found" description={descriptions.notFound}>
+      <div className="pt-[10vh]">
+        <p className="font-mono text-sm text-[#685e49]">404 · Page not found</p>
+        <h1>Works on my thread.</h1>
+        <p>I swear it was there when I checked.</p>
+
+        <ol
+          aria-label="Race condition"
+          className="my-8 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-y border-[#cbbd9f] py-5 font-mono text-xs sm:text-sm"
+        >
+          <li className="contents">
+            <span className="text-[#685e49]">Thread A</span>
+            <code>exists(page) → true</code>
+          </li>
+          <li className="contents">
+            <span className="text-[#685e49]">Thread B</span>
+            <code>delete(page)</code>
+          </li>
+          <li className="contents">
+            <span className="text-[#685e49]">Thread A</span>
+            <code>read(page) → ENOENT</code>
+          </li>
+        </ol>
         <Link href="/" className="font-sans text-sm">
-          &larr; go back home
+          ← Back home
         </Link>
       </div>
     </Layout>
